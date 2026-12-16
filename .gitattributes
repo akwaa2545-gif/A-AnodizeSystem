@@ -1,3 +1,4 @@
 # Preserve the recovered source bytes instead of converting line endings.
 * -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
 *.resources binary
+*.exe binary

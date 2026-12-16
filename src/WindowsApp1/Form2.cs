@@ -192,8 +192,16 @@ public class Form2 : Form
 			if (Operators.CompareString(text, "\r", TextCompare: false) == 0)
 			{
 				string[] array = burcode_readerbuff.Split(new char[1] { ',' }, StringSplitOptions.None);
-				if (array.Length == 42)
+				// รับ 42 หรือ 43 ช่อง; ช่องที่ 43 เป็นข้อมูลเพิ่มเติมท้ายสแกนและไม่ส่งไป PLC
+				if (array.Length == 42 || array.Length == 43)
 				{
+					if (!ScannerField28Text.IsValid(array[27]))
+					{
+						LabelForm2Ms.Text = "Field 28 must contain at most 21 printable ASCII characters.";
+						burcode_readerbuff = "";
+						Timer1.Enabled = true;
+						return;
+					}
 					AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_MR, "9003", 1);
 					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "10", 11, array[0]);
 					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "30", 11, array[1]);
@@ -297,6 +305,8 @@ public class Form2 : Form
 						num++;
 					}
 					while (num <= 14);
+					// ช่องที่ 28 เป็นข้อความ ใช้บัฟเฟอร์ 11 คำ เริ่ม E230; ช่องว่างล้างบัฟเฟอร์เดิม
+					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "230", 11, array[27]);
 					AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_MR, "9003", 0);
 				}
 				else

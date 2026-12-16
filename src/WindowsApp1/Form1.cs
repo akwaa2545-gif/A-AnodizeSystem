@@ -3539,7 +3539,7 @@ public class Form1 : Form
 	{
 		settingClass1 = new SettingClass();
 		settingForm = new SystemSetDialog(ref settingClass1);
-		AxDBCommManager1.Connect();
+		Anodize.Startup.OfflineStartup.Connect(AxDBCommManager1, this);
 	}
 
 	private void Button1_Click(object sender, EventArgs e)
@@ -3550,6 +3550,7 @@ public class Form1 : Form
 
 	private void AxDBDeviceManager1_AfterRead(object sender, EventArgs e)
 	{
+		if (Anodize.Startup.OfflineStartup.IsOffline(this)) return;
 		DBValueConverterEx dBValueConverterEx = new DBValueConverterExClass();
 		string pStrText = "";
 		if (AxDBCommManager1.ReadDevice(DBPlcDevice.DKV8K_MR, "9006") == 1)
@@ -3974,6 +3975,7 @@ public class Form1 : Form
 
 	private void Button2_Click(object sender, EventArgs e)
 	{
+		if (Anodize.Startup.OfflineStartup.IsOffline(this)) return;
 		MyProject.Forms.Form2.ShowDialog();
 	}
 }

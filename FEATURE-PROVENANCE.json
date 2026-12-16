@@ -1,0 +1,37 @@
+{
+  "branch": "field28-e230",
+  "baseline_branch": "original-code-version",
+  "baseline_commit": "c67574a4c284c9eb2496f836120a2ef40ea8d8bc",
+  "date": "2026-12-16",
+  "field_28": {
+    "array_index": 27,
+    "address": "E230",
+    "buffer_range": "E230-E240",
+    "words": 11,
+    "max_printable_ascii_characters": 21,
+    "empty": "clears all eleven words"
+  },
+  "accepted_field_counts": [
+    42,
+    43
+  ],
+  "original_executable_sha256": "F7B7C4515201A4F398D2E806B06C548532192A9CA1E0F0CD96E881C75CD82AD0",
+  "application_sources": "Recovered C# reconstruction with scanner/startup/settings changes. Installer payloads use targeted patches on preserved original executable, not this C# rebuild.",
+  "original_plc": {
+    "ip": "192.168.251.1",
+    "standard_port": 8500,
+    "library_free_port": 8501
+  },
+  "installers": [
+    {
+      "path": "installers/A-Anodize-Setup.exe",
+      "sha256": "DDC7DFBA836DA0B3EF88916CFF90758BBA1D89122828A2839C5F65D7A70FDE93",
+      "bytes": 21754880
+    },
+    {
+      "path": "installers/A-Anodize-LibraryFree-Setup.exe",
+      "sha256": "FDB356EAAF2C580D2F161465209474D789820B939014DCB388ACD66364A0AEAA",
+      "bytes": 100352
+    }
+  ]
+}

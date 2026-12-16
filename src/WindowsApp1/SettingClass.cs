@@ -46,13 +46,8 @@ public class SettingClass
 
 	public void Load()
 	{
-		if (File.Exists(settingFilePath + "Setting.txt"))
-		{
-			StreamReader streamReader = new StreamReader(settingFilePath + "Setting.txt", Encoding.GetEncoding("SHIFT-JIS"));
-			string text = streamReader.ReadToEnd();
-			streamReader.Close();
-			_ = new string[checked(text.Split(new char[2] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Length - 1 + 1)][];
-		}
+		string folder = SettingsPersistence.ReadSavedLogFolder(Path.Combine(settingFilePath, "Setting.txt"));
+		if (folder != null) ActionLogDir = folder;
 	}
 
 	public void Save()

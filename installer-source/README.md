@@ -16,6 +16,7 @@ The library-free installer source SHA-256 is
 
 These tools are not included in the application project's compilation. Historical
 scripts still reference the former `G:` workspace and verified staged inputs.
-They are not a standalone one-command installer build: vendor DLLs, original
-payload archives and branding assets are not part of this branch. Existing hash
-guards deliberately refuse mismatched patch inputs.
+Use the root `Build-Field28Installer.ps1` for the current field-28 installer build;
+it invokes these preserved helpers and the current `BuildTools` scanner patch.
+Vendor DLLs must be supplied locally. Existing hash guards deliberately refuse
+mismatched patch inputs.

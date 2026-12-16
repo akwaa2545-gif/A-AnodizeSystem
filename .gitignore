@@ -15,3 +15,6 @@ Setting.txt
 .env
 .env.*
 !.env.example
+.cache/
+Field28*/
+!installers/*.exe

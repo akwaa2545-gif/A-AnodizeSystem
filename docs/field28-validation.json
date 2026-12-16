@@ -1,0 +1,33 @@
+{
+  "Date": "2026-12-16",
+  "Field": 28,
+  "ZeroBasedIndex": 27,
+  "DeviceKind": 31,
+  "StartAddress": "E230",
+  "TextWords": 11,
+  "AddressRange": "E230-E240",
+  "MaximumPrintableAsciiCharacters": 21,
+  "EmptyText": "Writes eleven zero words",
+  "InvalidText": "Label error, input reset and retry; zero barcode PLC writes",
+  "AcceptedFieldCounts": [
+    42,
+    43
+  ],
+  "OtherBarcodeMappingsUnchanged": true,
+  "OriginalPlcIp": "192.168.251.1",
+  "StandardPort": 8500,
+  "LibraryFreePort": 8501,
+  "BaselineRed": "FAIL as expected: missing field28 write",
+  "ManagedScannerGreen": "PASS: staged and installer-extracted binaries; exact golden existing command sequence; empty/boundary/invalid/retry/count/gate/timeout",
+  "BothInstallerTestInstallExitCode": 0,
+  "SettingsTestsPerInstaller": 18,
+  "StandardOfflineStartup": "PASS",
+  "BinaryScopeVerification": "PASS: only count gate, new text validation and E230 write; original resources and references unchanged",
+  "CSharpAndSecurityReview": "Approved without material findings",
+  "RealPlcContacted": false,
+  "LostBlueIconRestored": false,
+  "RepositorySourceBuild": "PASS: current branch net461/x86 source build",
+  "RepositoryInstallerBuild": "PASS: branch script rebuilt both editions from pinned original input and hash-verified Cecil dependency",
+  "RepositoryRebuiltScannerTests": "PASS: fresh loopback tests against repository-rebuilt managed binary",
+  "PublishedInstallerHashes": "Unchanged from the exact installers that passed fresh installation and settings checks"
+}

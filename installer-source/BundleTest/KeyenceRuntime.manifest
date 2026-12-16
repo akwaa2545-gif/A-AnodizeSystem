@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity type="win32" name="Anodize.Keyence.BundleProof" version="1.0.0.0" processorArchitecture="x86" />
+  <file name="KeyenceRuntime\DataBuilderAx.ocx">
+    <comClass clsid="{09DDDB8C-E1C9-4647-A424-0C73111EE32A}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{43215B0B-D80A-4BD5-BF94-DE363969D98B}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{3EE43D5C-F072-4367-9190-A80E94876A53}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{DCE3D1A7-9052-4EAB-BD71-4BEE34E42E74}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{F7B59FBC-7590-4054-A760-38DE3B3D66E1}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{9BB1780F-4328-4FA1-91ED-C88F5081D28D}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{594AD784-7D3B-4CFA-93B2-BA684F831945}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{FFCE9E2D-ADA0-4607-8CF0-CF51A142CBC9}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{CCC0B8E4-2834-4F38-AD76-0F96C9265179}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{645422F0-D456-493F-A31E-85D87CC4F5AB}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{B9CAF7D4-C9C1-4423-845A-D983E170B62E}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{23A0409B-78DE-4B07-B754-42B903592594}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{523F0B14-16F0-4864-825F-9B973888E31A}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{002FC5EF-B6EE-4922-A954-F6D585B61D2D}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{44A3D031-7A0B-4A16-9A38-69F549D476F4}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{766B5457-92BA-4FAA-915B-80472FD3447F}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{B0215959-2A32-4677-9567-5F0573B5E0E3}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{07CCF841-AD72-4D7B-9066-885949A7E7BA}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{460EEF24-8434-47B4-837B-6DB10EEC576E}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{F7B6316C-D8F7-4157-83B9-432F644FEBF2}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{A0434F80-24E1-476B-8A54-DA589647B810}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{52BAA573-9875-45CD-937F-C06172B59FB8}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{A05E36BD-F317-4639-8ACE-E2212C8D47D4}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{9DBE46C4-8FED-4D37-8BC6-B2104B36B6FF}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{EC462790-41D8-4578-96E8-4B0384BF4264}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{8065D104-6CD1-40FC-854A-3F92BBED2E71}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{A1D6DC33-A49B-4137-8B27-6B274FFF5C11}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{88AC6CF3-4655-4555-A78D-5E23211AFB40}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{A4AF5A43-6F76-4813-9F6B-F27D6D373FB8}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{F8EEB38E-727F-4C1B-B314-F725744723D1}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{72CCB366-F34C-42E3-A251-C9AC30C0E32E}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{2AAC2F82-3230-4A02-AB9E-B8A5CABB1BA6}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{8730E8DB-D6CE-4E88-B2DB-C3EA84817AE4}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{D7761A31-D407-4DF0-AF4E-A51769555D98}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{23AC8D63-CB3F-45F8-8466-46D330D65E6C}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{C01525BA-5EC1-4A25-9A50-FAB15C795CEC}" threadingModel="Apartment" tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" />
+    <comClass clsid="{F5F9460C-E3CB-402D-8FD3-4143E87C37F9}" threadingModel="Both" />
+    <typelib tlbid="{78ABE6E0-D2A0-4546-9743-7619E303CE23}" version="1.0" helpdir="" flags="HASDISKIMAGE" />
+  </file>
+  <file name="KeyenceRuntime\DBInfMng.ocx">
+    <comClass clsid="{CD6EAACC-071E-4126-8664-E40A8D3411D6}" threadingModel="Apartment" tlbid="{EDA7B183-1E72-416B-8E6B-849B5D76CA25}" />
+    <typelib tlbid="{EDA7B183-1E72-416B-8E6B-849B5D76CA25}" version="1.0" helpdir="" flags="HASDISKIMAGE" />
+  </file>
+  <file name="KeyenceRuntime\DBAlias.ocx">
+    <comClass clsid="{24B11914-64F8-4A14-A9A4-39DCD29DABD6}" threadingModel="Apartment" tlbid="{BC1D2911-5A12-4637-97D2-E938B70CA5E5}" />
+    <comClass clsid="{E25EA594-5C89-491A-A7C8-20FB1F9CD7AF}" threadingModel="Apartment" tlbid="{BC1D2911-5A12-4637-97D2-E938B70CA5E5}" />
+    <comClass clsid="{F85895EA-0CFF-47AF-8A74-E6A25B4C1F3D}" threadingModel="Apartment" tlbid="{BC1D2911-5A12-4637-97D2-E938B70CA5E5}" />
+    <typelib tlbid="{BC1D2911-5A12-4637-97D2-E938B70CA5E5}" version="1.0" helpdir="" flags="HASDISKIMAGE" />
+  </file>
+</assembly>

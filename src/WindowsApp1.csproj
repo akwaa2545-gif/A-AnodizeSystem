@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <AssemblyName>WindowsApp1</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework>net461</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>true</Prefer32Bit>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace />
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <KeyenceInteropDirectory Condition="'$(KeyenceInteropDirectory)' == ''">$(MSBuildThisFileDirectory)..\lib</KeyenceInteropDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Design" />
+    <Reference Include="AxInterop.DATABUILDERAXLibLB">
+      <HintPath>$(KeyenceInteropDirectory)\AxInterop.DATABUILDERAXLibLB.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.DATABUILDERAXLibLB">
+      <HintPath>$(KeyenceInteropDirectory)\Interop.DATABUILDERAXLibLB.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="RawResources\WindowsApp1.Form1.resources">
+      <LogicalName>WindowsApp1.Form1.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RawResources\WindowsApp1.Form2.resources">
+      <LogicalName>WindowsApp1.Form2.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RawResources\WindowsApp1.Resources.resources">
+      <LogicalName>WindowsApp1.Resources.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RawResources\WindowsApp1.SystemSetDialog.resources">
+      <LogicalName>WindowsApp1.SystemSetDialog.resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="AxDBCommManager1.OcxState" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAu
+MC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAA
+ACFTeXN0ZW0uV2luZG93cy5Gb3Jtcy5BeEhvc3QrU3RhdGUBAAAABERhdGEHAgIAAAAJAwAAAA8D
+AAAAqwAAAAIBAAAAAQAAAAAAAAAAAAAAAJYAAAAIAE4AAAB7AEQANABBADcAMgA1AEEANwAtADkA
+NgA0ADMALQA0AEUARAA2AC0AQgBEADQANAAtADcAOQAxADcAMAA3ADkANQBGAEMAOQBDAH0AAAAA
+DAAAewIAAHsCAAADAA0SAAAIACYAAAAxADkAMgAuADEANgA4AC4AMgA1ADEALgAxADoAOAA1ADAA
+MAAAAAsAAAAL</value></data><data name="AxDBTriggerManager1.OcxState" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAu
+MC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAA
+ACFTeXN0ZW0uV2luZG93cy5Gb3Jtcy5BeEhvc3QrU3RhdGUBAAAABERhdGEHAgIAAAAJAwAAAA8D
+AAAAtQAAAAIBAAAAAQAAAAAAAAAAAAAAAKAAAAADAAEAAAADAAAAAAAIAE4AAAB7AEUAMgA5ADQA
+NgAzADkAQQAtADAANQAwADQALQA0AEEANwBFAC0AOAA1AEEANAAtADUARgBGADkANwAyAEYARABG
+ADgAQgA1AH0AAAAADAAAAwDoAwAAAAwAAAgAEgAAAFQAcgBpAGcAZwBlAHIAMQAAAAgAAAAAAAAM
+AAAADAAAewIAAHsCAAALAP//Cw==</value></data><data name="AxDBDeviceManager1.OcxState" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAu
+MC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAA
+ACFTeXN0ZW0uV2luZG93cy5Gb3Jtcy5BeEhvc3QrU3RhdGUBAAAABERhdGEHAgIAAAAJAwAAAA8D
+AAAARQIAAAIBAAAAAQAAAAAAAAAAAAAAADACAAAIAE4AAAB7ADMAMQA0AEQANgBDAEYAMAAtAEIA
+NgA0AEUALQA0AEIAMgA2AC0AQQA3ADkARgAtAEMANQBFADIAOAAwADQANgBBAEYAMQAxAH0AAAAI
+AE4AAAB7ADQARABDAEQAOAA0AEQAMAAtADgAOQA5ADkALQA0AEQAOQA0AC0AQgAxAEIAQQAtADEA
+QQA5ADgAMQBCAEMAOAAwADMAQwA2AH0AAAAIAE4AAAB7ADAAMAAwADAAMAAwADAAMAAtADAAMAAw
+ADAALQAwADAAMAAwAC0AMAAwADAAMAAtADAAMAAwADAAMAAwADAAMAAwADAAMAAwAH0AAAADAAoA
+AAADAA0SAAADAB8AAAAIAAwAAAAwADEAMAAxADAAAAAADAAAAwAfAAAACAAMAAAAMAAxADAAMwAw
+AAAAAAwAAAMAHwAAAAgADAAAADAAMQAwADUAMAAAAAAMAAADAB8AAAAIAAwAAAAwADEAMAA3ADAA
+AAAADAAAAwAfAAAACAAMAAAAMAAxADEAMAAwAAAAAAwAAAMAHwAAAAgADAAAADAAMQAxADMAMAAA
+AAAMAAADAB8AAAAIAAwAAAAwADEAMQA2ADAAAAAADAAAAwAfAAAACAAMAAAAMAAxADEANgAyAAAA
+AAwAAAMAHwAAAAgADAAAADAAMQAxADcAMAAAAAAMAAADAB8AAAAIAAwAAAAwADEAMQA3ADIAAAAA
+DAAAAAwAAAAMAAB7AgAAewIAAAs=</value></data></root>

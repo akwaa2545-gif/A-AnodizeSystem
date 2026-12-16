@@ -1,0 +1,88 @@
+{
+  "baseline": "Original executable before startup/settings/scanner patches",
+  "original_executable_sha256": "f7b7c4515201a4f398d2e806b06c548532192a9ca1e0f0cd96e881c75cd82ad0",
+  "decompiler": "ILSpy 9.1.0.7988",
+  "source_language": "Decompiled C#; original complete VB project unavailable",
+  "scanner": {
+    "accepted_field_count": 42,
+    "accepted_comma_count": 41,
+    "field_28": "Not mapped; ignored",
+    "field_43": "Rejected by original count check"
+  },
+  "resources": [
+    {
+      "path": "src/RawResources/WindowsApp1.Form1.resources",
+      "sha256": "66bca94ae29e582c5b0ba9fc5c13ac72593e0c0497480b7c41554970222de5fd"
+    },
+    {
+      "path": "src/RawResources/WindowsApp1.Form2.resources",
+      "sha256": "db569b26d5f62d3fe71b97e66a22f4b5f826ded1696cf34402673ae2e28eb556"
+    },
+    {
+      "path": "src/RawResources/WindowsApp1.Resources.resources",
+      "sha256": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89"
+    },
+    {
+      "path": "src/RawResources/WindowsApp1.SystemSetDialog.resources",
+      "sha256": "e13ed2c59366d0eea74863fd71a81f0cb977cce1edfde304fc538690a4f6ac89"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "src/Properties/AssemblyInfo.cs",
+      "sha256": "80babe60fee35793e211d22d40c05f8ac1ce6f30ee4d37099c02352d66abc69b",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1/Form1.cs",
+      "sha256": "1a0ddcc48b2ad51c55ec3e4214603b7d60f0e3467d6bf1652f0746bba9cf7904",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1/Form2.cs",
+      "sha256": "68b101d4599cf37b5d156dae00c06efd7f624ac9a7b163b67785dda3bae139bc",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1/SettingClass.cs",
+      "sha256": "730f0c764e127b37316f8689c302f6996467f90116443609e9ae6c0208aa6dfb",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1/SystemSetDialog.cs",
+      "sha256": "d2bb31a6c5e8635db2e9d7de34408410e4f4a27f47fba423762213d248da67b2",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1.My/MyApplication.cs",
+      "sha256": "22ddc394b083e635256f3bc91ba960b79cf199c2090a820001ff8061876380c5",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1.My/MyComputer.cs",
+      "sha256": "3d2db6d943ac91c0a66fee2f5a11a7a1962a101c33e0da89b45287bef4d76e3e",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1.My/MyProject.cs",
+      "sha256": "674fb3aa24a20098c0007a7295c39117ea062ce28ae69d6730205c5596e668ee",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1.My/MySettings.cs",
+      "sha256": "b6b719d98c6ae88f6991cb5075d26000c360046df59a08a359fdf0e966f78338",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1.My/MySettingsProperty.cs",
+      "sha256": "34359a5a42687075d752aa8452417440f34469c37ad846d9ba05775a21441fc5",
+      "origin": "ILSpy decompilation of original executable"
+    },
+    {
+      "path": "src/WindowsApp1.My.Resources/Resources.cs",
+      "sha256": "ab6841afd070d56ae1a8e37a844708929be7bd04504550705bd5b190088ae023",
+      "origin": "ILSpy decompilation of original executable"
+    }
+  ],
+  "installer_sources": "Recovered support tooling from before the scanner count/E230 changes; excluded runtime DLLs, payload archives and generated executables."
+}

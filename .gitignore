@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/.vs/
+**/__pycache__/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.zip
+*.nupkg
+Setting.txt
+**/Data/
+**/LOG/
+.env
+.env.*
+!.env.example

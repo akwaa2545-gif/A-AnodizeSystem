@@ -75,7 +75,11 @@ internal static class PayloadInstaller
 
     internal static string DefaultDestination
     {
-        get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "A-AnodizeSystem-Portable"); }
+#if KEEP_TIME
+        get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "A-AnodizeSystem-Portable-KeepTime"); }
+#else
+        get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "A-AnodizeSystem-Portable-QR-View2"); }
+#endif
     }
 
     internal static InstallResult Install(string destination, Action<string> log)
@@ -427,7 +431,11 @@ internal sealed class InstallerForm : Form
         var logoIcon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
         Icon = logoIcon;
         Disposed += delegate { if (logoIcon != null) logoIcon.Dispose(); };
-        Text = "A-Anodize System Installer";
+#if KEEP_TIME
+        Text = "A-Anodize System Installer | Keep Time (Float)";
+#else
+        Text = "A-Anodize System Installer | View QR - All addresses";
+#endif
         Width = 780;
         Height = 570;
         MinimumSize = new Size(640, 450);

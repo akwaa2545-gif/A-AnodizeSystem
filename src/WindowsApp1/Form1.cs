@@ -3537,6 +3537,7 @@ public class Form1 : Form
 
 	private void Form1_Load(object sender, EventArgs e)
 	{
+		Anodize.Startup.QrMonitor.AttachMain(this);
 		settingClass1 = new SettingClass();
 		settingForm = new SystemSetDialog(ref settingClass1);
 		Anodize.Startup.OfflineStartup.Connect(AxDBCommManager1, this);

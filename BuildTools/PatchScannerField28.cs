@@ -7,11 +7,15 @@ using System.Windows.Forms;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
-// Edit only the known scanner handler; preserve its original PLC field writes.
-internal static class PatchScannerField28
+// Preserve the original scanner writes and add the optional QR diagnostics hooks.
+internal static partial class PatchScannerField28
 {
     private const string ValidatorName = "IsValidField28Text";
+#if KEEP_TIME
+    private const string ValidationMessage = "Field 28 Keep Time requires a non-negative number, e.g. 10.00.";
+#else
     private const string ValidationMessage = "Field 28 must contain at most 21 printable ASCII characters.";
+#endif
     private static readonly string[] HandlerNames = {
         "Form1_KeyPress", "Form1_KeyPressPortableCore", "Form1_KeyPressBundleCore"
     };
@@ -25,7 +29,8 @@ internal static class PatchScannerField28
     {
         try
         {
-            Require(args.Length == 2, "Usage: PatchScannerField28 input.exe output.exe");
+            Require(args.Length == 2 || args.Length == 3, "Usage: PatchScannerField28 input.exe output.exe [OfflineStartup.dll]");
+            string helper = args.Length == 3 ? args[2] : null;
             Require(!File.Exists(args[1]), "Output exists; refusing to overwrite it.");
             using (var sha = SHA256.Create())
             using (var stream = File.OpenRead(args[0]))
@@ -34,11 +39,15 @@ internal static class PatchScannerField28
             using (var app = ModuleDefinition.ReadModule(args[0]))
             using (var source = ModuleDefinition.ReadModule(typeof(PatchScannerField28).Assembly.Location))
             {
-                Apply(app, source);
+                Apply(app, source, helper);
                 app.Write(args[1]);
             }
-            Verify(args[0], args[1]);
+            Verify(args[0], args[1], helper);
+#if KEEP_TIME
+            Console.WriteLine("PASS: field 28 writes a Float to E230-E231. Keep Time validated before the handshake.");
+#else
             Console.WriteLine("PASS: field 28 writes text to E230; 42/43 fields accepted; invalid text causes no writes.");
+#endif
             Console.WriteLine("PASS: original field writes, unrelated methods, resources and assembly references preserved.");
             return 0;
         }
@@ -51,7 +60,7 @@ internal static class PatchScannerField28
             method.HasBody && method.Body.Instructions.Any(item => item.OpCode == OpCodes.Ldlen));
     }
 
-    private static void Apply(ModuleDefinition app, ModuleDefinition source)
+    private static void Apply(ModuleDefinition app, ModuleDefinition source, string helper)
     {
         var handler = GetHandler(app);
         Require(handler.Body.Variables.Count > 1 && handler.Body.Variables[1].VariableType.FullName == "System.String[]",
@@ -62,13 +71,26 @@ internal static class PatchScannerField28
         var branch = gate.Next;
         var validStart = branch.Next;
         Require(IsHandshakeStart(validStart, 1), "Unexpected start of accepted scan writes.");
-        var validator = EmbedValidator(app, handler.DeclaringType, source);
         var il = handler.Body.GetILProcessor();
         il.InsertBefore(branch, Instruction.Create(OpCodes.Sub));
         il.InsertBefore(branch, Instruction.Create(OpCodes.Ldc_I4_1));
         branch.OpCode = OpCodes.Bgt_Un; // Unsigned(count - 42) > 1 rejects all other counts.
-        InsertValidation(handler, validator, validStart);
+#if KEEP_TIME
+        Require(!String.IsNullOrEmpty(helper), "Keep Time requires the matching scanner helper.");
+        using (var support = ModuleDefinition.ReadModule(helper))
+        {
+            InsertValidation(handler, Hook(app, support, "ValidateKeepTime"), validStart);
+            InsertKeepTime(handler, Hook(app, support, "WriteKeepTime"));
+            AttachDiagnostics(handler, support);
+        }
+#else
+        InsertValidation(handler, EmbedValidator(app, handler.DeclaringType, source), validStart);
         InsertWrite(handler);
+        if (helper != null)
+        {
+            using (var support = ModuleDefinition.ReadModule(helper)) AttachDiagnostics(handler, support);
+        }
+#endif
         ExpandShortBranches(handler);
         handler.Body.MaxStackSize = Math.Max(handler.Body.MaxStackSize, 6);
     }
@@ -88,7 +110,7 @@ internal static class PatchScannerField28
         return method != null && method.Name == name && (item.OpCode == OpCodes.Call || item.OpCode == OpCodes.Callvirt);
     }
 
-    private static void InsertValidation(MethodDefinition method, MethodDefinition validator, Instruction validStart)
+    private static void InsertValidation(MethodDefinition method, MethodReference validator, Instruction validStart)
     {
         var app = method.Module;
         var form = method.DeclaringType;
@@ -110,6 +132,20 @@ internal static class PatchScannerField28
         foreach (var item in code) method.Body.GetILProcessor().InsertBefore(validStart, item);
     }
 
+#if KEEP_TIME
+    private static void InsertKeepTime(MethodDefinition method, MethodReference writer)
+    {
+        var target = method.Body.Instructions.Single(item => IsHandshakeStartSafe(item, 0));
+        var getter = method.DeclaringType.Methods.Single(item => item.Name == "get_AxDBCommManager1");
+        var code = new[] {
+            Instruction.Create(OpCodes.Ldarg_0), Instruction.Create(OpCodes.Callvirt, getter),
+            Instruction.Create(OpCodes.Ldloc_1), Instruction.Create(OpCodes.Ldc_I4_S, (sbyte)27),
+            Instruction.Create(OpCodes.Ldelem_Ref), Instruction.Create(OpCodes.Ldarg_0),
+            Instruction.Create(OpCodes.Call, writer)
+        };
+        foreach (var item in code) method.Body.GetILProcessor().InsertBefore(target, item);
+    }
+#else
     private static void InsertWrite(MethodDefinition method)
     {
         var target = method.Body.Instructions.Single(item => IsHandshakeStartSafe(item, 0));
@@ -126,6 +162,7 @@ internal static class PatchScannerField28
         };
         foreach (var item in code) method.Body.GetILProcessor().InsertBefore(target, item);
     }
+#endif
 
     private static bool IsHandshakeStartSafe(Instruction item, int value)
     {
@@ -176,7 +213,7 @@ internal static class PatchScannerField28
 
     private static void ExpandShortBranches(MethodDefinition method)
     {
-        // Canonical long branch encodings avoid displacement overflow after inserting the new text write.
+        // Long branches avoid displacement overflow after inserting the new write.
         var longCodes = typeof(OpCodes).GetFields().Where(field => field.FieldType == typeof(OpCode))
             .Select(field => (OpCode)field.GetValue(null)).Where(code => code.OperandType == OperandType.InlineBrTarget)
             .ToDictionary(code => code.Name, StringComparer.Ordinal);
@@ -184,13 +221,13 @@ internal static class PatchScannerField28
             item.OpCode = longCodes[item.OpCode.Name.Substring(0, item.OpCode.Name.Length - 2)];
     }
 
-    private static void Verify(string input, string output)
+    private static void Verify(string input, string output, string helper)
     {
         using (var expected = ModuleDefinition.ReadModule(input))
         using (var actual = ModuleDefinition.ReadModule(output))
         using (var source = ModuleDefinition.ReadModule(typeof(PatchScannerField28).Assembly.Location))
         {
-            Apply(expected, source);
+            Apply(expected, source, helper);
             Require(expected.GetTypes().Select(item => item.FullName).SequenceEqual(actual.GetTypes().Select(item => item.FullName)),
                 "Unexpected type changes.");
             Require(expected.AssemblyReferences.Select(item => item.FullName).SequenceEqual(actual.AssemblyReferences.Select(item => item.FullName)),

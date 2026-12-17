@@ -23,6 +23,11 @@ namespace Anodize.Plc
             this.timeoutMs = timeoutMs;
         }
 
+        internal Action<string, string> Trace
+        {
+            set { lock (gate) { if (transport != null) transport.Trace = value; } }
+        }
+
         public bool IsConnected
         {
             get { lock (gate) { return !disposed && transport != null && transport.IsConnected; } }

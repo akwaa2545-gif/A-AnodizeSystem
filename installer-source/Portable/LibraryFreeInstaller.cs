@@ -35,7 +35,11 @@ internal static class LibraryFreeInstaller
     internal static string DefaultTarget
     {
         get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "A-AnodizeSystem-LibraryFree"); }
+#if KEEP_TIME
+            "A-AnodizeSystem-LibraryFree-KeepTime"); }
+#else
+            "A-AnodizeSystem-LibraryFree-QR-View2"); }
+#endif
     }
 
     internal static void Install(string destination, Action<string> output)
@@ -159,7 +163,11 @@ internal static class LibraryFreeInstaller
             var logoIcon = System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
             Icon = logoIcon;
             Disposed += delegate { if (logoIcon != null) logoIcon.Dispose(); };
-            Text = "A-Anodize library-free installer";
+#if KEEP_TIME
+            Text = "A-Anodize Library-free | Keep Time (Float)";
+#else
+            Text = "A-Anodize Library-free | View QR - All addresses";
+#endif
             ClientSize = new Size(760, 470);
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(610, 380);

@@ -80,7 +80,13 @@ namespace AxDATABUILDERAXLibLB
             if (Active) return;
             try
             {
-                PortableConfiguration config = PortableConfiguration.Load();
+                bool simulation = Object.Equals(AppDomain.CurrentDomain.GetData("Anodize.QrSimulation"), true);
+                if (simulation && (peer == null || !peer.StartsWith("127.0.0.1:", StringComparison.Ordinal)
+                    || peer.LastIndexOf(':') != 9))
+                    throw new InvalidOperationException("QR simulation requires a loopback peer.");
+                PortableConfiguration config = simulation
+                    ? new PortableConfiguration { Online = true }
+                    : PortableConfiguration.Load();
                 if (!config.Online) throw new COMException("Offline mode selected. Start in Online mode to connect to the PLC.");
                 if (peer != null)
                 {
@@ -125,6 +131,27 @@ namespace AxDATABUILDERAXLibLB
             client = null;
             polling = false;
             if (previous != null) previous.Disconnect();
+        }
+
+        // Scoped to the scanner's connection. Dashboard polling uses a different client.
+        public void SetQrTrace(Action<string, string> trace)
+        {
+            if (client != null) client.Trace = trace;
+        }
+
+#if KEEP_TIME
+        public void WriteKeepTime(int low, int high)
+        {
+            Execute(delegate(NativePlcClient current) { current.WriteWords(31, 230, new[] { low, high }); return 0; });
+        }
+#endif
+        public int[] ReadQrWords()
+        {
+#if KEEP_TIME
+            return Execute(delegate(NativePlcClient current) { return current.ReadWords(31, 230, 2); });
+#else
+            return Execute(delegate(NativePlcClient current) { return current.ReadWords(31, 230, 11); });
+#endif
         }
 
         public int ReadDevice(DBPlcDevice kind, string number)

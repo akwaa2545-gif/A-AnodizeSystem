@@ -1,4 +1,5 @@
 using System;
+using Anodize.Startup;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
@@ -166,6 +167,7 @@ public class Form2 : Form
 
 	private void Form2_Load(object sender, EventArgs e)
 	{
+		QrMonitor.AttachScanner(this);
 		AxDBCommManager1.Connect();
 		if (AxDBCommManager1.ReadDevice(DBPlcDevice.DKV8K_MR, "9006") == 1)
 		{
@@ -181,7 +183,24 @@ public class Form2 : Form
 
 	private void Form1_KeyPress(object sender, KeyPressEventArgs e)
 	{
-		if (AxDBCommManager1.ReadDevice(DBPlcDevice.DKV8K_MR, "9006") != 1)
+		try
+		{
+			ProcessScannerKey(e);
+		}
+		catch (Exception error)
+		{
+			QrScanner.Failed(this, AxDBCommManager1, burcode_readerbuff, error);
+			throw;
+		}
+	}
+
+	private void ProcessScannerKey(KeyPressEventArgs e)
+	{
+#if KEEP_TIME
+		if (QrScanner.Gate(AxDBCommManager1, DBPlcDevice.DKV8K_MR, "9006", this, e, ref burcode_readerbuff) != 1)
+#else
+		if (QrScanner.Gate(AxDBCommManager1, DBPlcDevice.DKV8K_MR, "9006", this, e, burcode_readerbuff) != 1)
+#endif
 		{
 			return;
 		}
@@ -195,20 +214,30 @@ public class Form2 : Form
 				// รับ 42 หรือ 43 ช่อง; ช่องที่ 43 เป็นข้อมูลเพิ่มเติมท้ายสแกนและไม่ส่งไป PLC
 				if (array.Length == 42 || array.Length == 43)
 				{
+#if KEEP_TIME
+					// ตรวจช่อง Keep Time ก่อนเริ่มส่งข้อมูล เพื่อไม่ให้ส่งสูตรงานเพียงบางส่วน
+					if (!QrScanner.ValidateKeepTime(array[27]))
+#else
 					if (!ScannerField28Text.IsValid(array[27]))
+#endif
 					{
+						QrScanner.RejectText(this, AxDBCommManager1);
+#if KEEP_TIME
+						LabelForm2Ms.Text = "Field 28 Keep Time requires a non-negative number, e.g. 10.00.";
+#else
 						LabelForm2Ms.Text = "Field 28 must contain at most 21 printable ASCII characters.";
+#endif
 						burcode_readerbuff = "";
 						Timer1.Enabled = true;
 						return;
 					}
-					AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_MR, "9003", 1);
-					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "10", 11, array[0]);
-					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "30", 11, array[1]);
-					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "50", 11, array[2]);
-					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "130", 11, array[3]);
-					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "70", 11, array[4]);
-					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "100", 11, array[5]);
+					QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_MR, "9003", 1, this);
+					QrScanner.WriteText(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "10", 11, array[0], this);
+					QrScanner.WriteText(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "30", 11, array[1], this);
+					QrScanner.WriteText(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "50", 11, array[2], this);
+					QrScanner.WriteText(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "130", 11, array[3], this);
+					QrScanner.WriteText(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "70", 11, array[4], this);
+					QrScanner.WriteText(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "100", 11, array[5], this);
 					if (Operators.CompareString(array[6], "", TextCompare: false) != 0)
 					{
 						float result;
@@ -219,12 +248,12 @@ public class Form2 : Form
 						if (float.TryParse(array[6], out result))
 						{
 							((IDBValueConverterEx)new DBValueConverterExClass()).FloatToWValue(result, out int plValueL, out int plValueH);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "160", plValueL);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "161", plValueH);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "160", plValueL, this);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "161", plValueH, this);
 						}
 						else
 						{
-							SettingClass.ActionLogSave("Single.TryParse(buffs(6):" + array[6]);
+							ReportNumericWarning("Single.TryParse(buffs(6):" + array[6]);
 						}
 					}
 					if (Operators.CompareString(array[7], "", TextCompare: false) != 0)
@@ -237,12 +266,12 @@ public class Form2 : Form
 						if (float.TryParse(array[7], out result2))
 						{
 							((IDBValueConverterEx)new DBValueConverterExClass()).FloatToWValue(result2, out int plValueL2, out int plValueH2);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "162", plValueL2);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "163", plValueH2);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "162", plValueL2, this);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "163", plValueH2, this);
 						}
 						else
 						{
-							SettingClass.ActionLogSave("Single.TryParse(buffs(7):" + array[7]);
+							ReportNumericWarning("Single.TryParse(buffs(7):" + array[7]);
 						}
 					}
 					if (Operators.CompareString(array[9], "", TextCompare: false) != 0)
@@ -255,12 +284,12 @@ public class Form2 : Form
 						if (float.TryParse(array[9], out result3))
 						{
 							((IDBValueConverterEx)new DBValueConverterExClass()).FloatToWValue(result3, out int plValueL3, out int plValueH3);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "170", plValueL3);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "171", plValueH3);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "170", plValueL3, this);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "171", plValueH3, this);
 						}
 						else
 						{
-							SettingClass.ActionLogSave("Single.TryParse(buffs(9):" + array[9]);
+							ReportNumericWarning("Single.TryParse(buffs(9):" + array[9]);
 						}
 					}
 					if (Operators.CompareString(array[10], "", TextCompare: false) != 0)
@@ -273,12 +302,12 @@ public class Form2 : Form
 						if (float.TryParse(array[10], out result4))
 						{
 							((IDBValueConverterEx)new DBValueConverterExClass()).FloatToWValue(result4, out int plValueL4, out int plValueH4);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "172", plValueL4);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, "173", plValueH4);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "172", plValueL4, this);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "173", plValueH4, this);
 						}
 						else
 						{
-							SettingClass.ActionLogSave("Single.TryParse(buffs(10):" + array[10]);
+							ReportNumericWarning("Single.TryParse(buffs(10):" + array[10]);
 						}
 					}
 					DBValueConverterEx dBValueConverterEx = new DBValueConverterExClass();
@@ -295,19 +324,24 @@ public class Form2 : Form
 							dBValueConverterEx.FloatToWValue(result5, out var plValueL5, out var plValueH5);
 							int num2 = 200 + num * 2;
 							int num3 = 201 + num * 2;
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, num2.ToString(), plValueL5);
-							AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, num3.ToString(), plValueH5);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, num2.ToString(), plValueL5, this);
+							QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, num3.ToString(), plValueH5, this);
 						}
 						else
 						{
-							SettingClass.ActionLogSave("Single.TryParse buffs(" + (12 + num) + "):" + array[12 + num]);
+							ReportNumericWarning("Single.TryParse buffs(" + (12 + num) + "):" + array[12 + num]);
 						}
 						num++;
 					}
 					while (num <= 14);
+#if KEEP_TIME
+					// ช่องที่ 28 ส่งค่า Keep Time แบบ Float สองคำที่ E230-E231 ก่อนปิดสัญญาณ M9003
+					QrScanner.WriteKeepTime(AxDBCommManager1, array[27], this);
+#else
 					// ช่องที่ 28 เป็นข้อความ ใช้บัฟเฟอร์ 11 คำ เริ่ม E230; ช่องว่างล้างบัฟเฟอร์เดิม
-					AxDBCommManager1.WriteText(DBPlcDevice.DKV8K_EM, "230", 11, array[27]);
-					AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_MR, "9003", 0);
+					QrScanner.WriteText(AxDBCommManager1, DBPlcDevice.DKV8K_EM, "230", 11, array[27], this);
+#endif
+					QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_MR, "9003", 0, this);
 				}
 				else
 				{
@@ -315,23 +349,32 @@ public class Form2 : Form
 					do
 					{
 						string strNo = Conversions.ToString(num4);
-						AxDBCommManager1.WriteDevice(DBPlcDevice.DKV8K_EM, strNo, 0);
+						QrScanner.WriteDevice(AxDBCommManager1, DBPlcDevice.DKV8K_EM, strNo, 0, this);
 						num4++;
 					}
 					while (num4 <= 200);
 				}
+				burcode_readerbuff = "";
 				Close();
+				return;
 			}
 			else
 			{
 				burcode_readerbuff += text;
+				QrMonitor.Preview(this, burcode_readerbuff);
 			}
 			Timer1.Enabled = true;
 		}
 	}
 
+	private void ReportNumericWarning(string message)
+	{
+		if (QrScanner.NumericWarning(message, this)) SettingClass.ActionLogSave(message);
+	}
+
 	private void Timer1_Tick(object sender, EventArgs e)
 	{
+		QrScanner.Timeout(this, burcode_readerbuff);
 		Timer1.Enabled = false;
 		burcode_readerbuff = "";
 	}

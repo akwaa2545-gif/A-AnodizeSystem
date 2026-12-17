@@ -3,12 +3,14 @@ param(
     [ValidatePattern('^Field28[A-Za-z0-9-]+$')]
     [string] $StageName = 'Field28Release-20261216',
     [switch] $BaselineOnly,
+    [switch] $KeepTime,
     [string] $OriginalExecutable = (Join-Path $PSScriptRoot 'build-inputs\original\WindowsApp1.exe'),
     [string] $OriginalInteropDirectory = (Join-Path $PSScriptRoot 'lib'),
     [string] $VendorRuntimeDirectory = (Join-Path ${env:ProgramFiles(x86)} 'KEYENCE\KVComPlusLB\bin')
 )
 
 $ErrorActionPreference = 'Stop'
+if ($BaselineOnly -and $KeepTime) { throw 'KeepTime requires the field 28 scanner.' }
 $root = $PSScriptRoot
 $source = Join-Path $root 'installer-source'
 $original = [IO.Path]::GetFullPath($OriginalInteropDirectory)
@@ -46,6 +48,7 @@ Copy-Item -LiteralPath $cecil -Destination (Join-Path $tools 'Mono.Cecil.dll')
 function Compile([string] $Output, [string[]] $Sources, [string[]] $References, [string[]] $Options) {
     if (Test-Path -LiteralPath $Output) { throw "Compiler output exists: $Output" }
     $compilerArgs = @('/nologo', '/platform:x86', '/optimize+', "/out:$Output") + $Options
+    if ($KeepTime) { $compilerArgs += '/define:KEEP_TIME' }
     $compilerArgs += @($References | ForEach-Object { '/reference:' + $_ })
     $compilerArgs += $Sources
     & $compiler @compilerArgs
@@ -82,7 +85,7 @@ foreach ($name in @('PatchStartup', 'PatchSettings')) {
 Compile (Join-Path $tools 'PatchPortable.exe') @((Join-Path $source 'Portable\PatchPortable.cs')) @($cecil, 'System.Core.dll') @('/target:exe')
 Compile (Join-Path $tools 'PatchBundle.exe') @((Join-Path $source 'BundleTest\PatchBundle.cs')) @($cecil, 'System.Core.dll') @('/target:exe')
 if (-not $BaselineOnly) {
-    Compile (Join-Path $tools 'PatchScannerField28.exe') @((Join-Path $root 'BuildTools\PatchScannerField28.cs'), (Join-Path $root 'BuildTools\ScannerField28Text.cs')) ($forms + @($cecil)) @('/target:exe')
+    Compile (Join-Path $tools 'PatchScannerField28.exe') @((Join-Path $root 'BuildTools\PatchScannerField28.cs'), (Join-Path $root 'BuildTools\ScannerField28Text.cs'), (Join-Path $root 'BuildTools\PatchQrMonitor.cs')) ($forms + @($cecil)) @('/target:exe')
 }
 $startup = Join-Path $stage 'StartupPatched.exe'
 Run-Patch 'PatchStartup' @($originalExecutable, $startup, $startupHelper)
@@ -95,9 +98,13 @@ $portable = Join-Path $stage 'PortableCandidate'
 Compile (Join-Path $library 'Interop.DATABUILDERAXLibLB.dll') @((Join-Path $source 'Portable\ManagedInterop.cs')) @() @('/target:library')
 $driverSources = @('ManagedControls.cs','NativeTransport.cs','NativePlcClient.cs','PortableConfiguration.cs') | ForEach-Object { Join-Path $source ('Portable\' + $_) }
 Compile (Join-Path $library 'AxInterop.DATABUILDERAXLibLB.dll') $driverSources ($forms + @((Join-Path $library 'Interop.DATABUILDERAXLibLB.dll'))) @('/target:library', ('/resource:' + (Join-Path $source 'Portable\device-map.csv') + ',device-map.csv'))
-Compile (Join-Path $library 'OfflineStartup.dll') @((Join-Path $source 'Portable\OfflineStartup.cs')) ($forms + @((Join-Path $library 'Interop.DATABUILDERAXLibLB.dll'), (Join-Path $library 'AxInterop.DATABUILDERAXLibLB.dll'))) @('/target:library')
+$qrSources = @()
+if (-not $BaselineOnly) {
+    $qrSources = @('QrScanLog.cs','QrScanner.cs','QrMonitor.cs','QrTransferView.cs') | ForEach-Object { Join-Path $root ('src\RecoverySupport\' + $_) }
+}
+Compile (Join-Path $library 'OfflineStartup.dll') (@((Join-Path $source 'Portable\OfflineStartup.cs')) + $qrSources) ($forms + @((Join-Path $library 'Interop.DATABUILDERAXLibLB.dll'), (Join-Path $library 'AxInterop.DATABUILDERAXLibLB.dll'))) @('/target:library','/define:LIBRARY_FREE')
 foreach ($file in $originalInterop) { Copy-Item -LiteralPath $file -Destination $portable }
-Compile (Join-Path $portable 'OfflineStartup.dll') @((Join-Path $source 'BundleTest\BundleOfflineStartup.cs')) ($forms + $originalInterop) @('/target:library')
+Compile (Join-Path $portable 'OfflineStartup.dll') (@((Join-Path $source 'BundleTest\BundleOfflineStartup.cs')) + $qrSources) ($forms + $originalInterop) @('/target:library')
 
 $binaryRecords = @()
 foreach ($variant in @('LibraryFreeCandidate', 'PortableCandidate')) {
@@ -108,7 +115,7 @@ foreach ($variant in @('LibraryFreeCandidate', 'PortableCandidate')) {
     Run-Patch $patchName @($startup, $branch, (Join-Path $directory 'OfflineStartup.dll'))
     Run-Patch 'PatchSettings' @($branch, $settings)
     if ($BaselineOnly) { Copy-Item -LiteralPath $settings -Destination (Join-Path $directory 'WindowsApp1.exe') }
-    else { Run-Patch 'PatchScannerField28' @($settings, (Join-Path $directory 'WindowsApp1.exe')) }
+    else { Run-Patch 'PatchScannerField28' @($settings, (Join-Path $directory 'WindowsApp1.exe'), (Join-Path $directory 'OfflineStartup.dll')) }
     Copy-Item -LiteralPath $originalConfig -Destination (Join-Path $directory 'WindowsApp1.exe.config')
     $binaryRecords += [pscustomobject]@{ Variant=$variant; SettingsInputHash=(Get-FileHash -LiteralPath $settings).Hash; OutputSha256=(Get-FileHash -LiteralPath (Join-Path $directory 'WindowsApp1.exe')).Hash }
 }
@@ -137,17 +144,42 @@ Copy-Item -LiteralPath (Join-Path $source 'BundleTest\BundleLauncher.exe.config'
 Copy-Item -LiteralPath (Join-Path $source 'BundleTest\KeyenceRuntime.manifest') -Destination $portable
 Copy-Item -LiteralPath $vendorRuntime -Destination (Join-Path $portable 'KeyenceRuntime') -Recurse
 [IO.File]::WriteAllText((Join-Path $portable 'Setting.txt'), '')
-$notes = @'
-A-Anodize field 28 text update (2026-12-16)
-Barcode fields: accept exactly 42 or 43 comma-separated fields, followed by Enter/CR.
+$qrRange = 'EM230-EM240'
+$fieldNotes = @'
 Field 28 (zero-based index 27) writes text to E230 using 11 words (E230-E240).
-Maximum 21 printable ASCII characters; empty clears the text buffer.
-Invalid field-28 text is reported before any barcode PLC writes; rescan after correcting it.
+Maximum 21 printable ASCII characters. Empty clears the text buffer.
+Invalid field-28 text is reported before any barcode PLC writes. Rescan after correcting it.
+'@
+if ($KeepTime) {
+    $qrRange = 'EM230-EM231'
+    $fieldNotes = @'
+Keep Time edition for a 2-word Float at E230-E231. Field 28 (index 27) must be numeric.
+Use a decimal point, for example 10.00. The value is sent without unit conversion.
+Blank, negative and invalid times stop the scan before recipe writes. Explicit zero is valid.
+If M9006 blocks a key during input, rescan the entire barcode when ready.
+Only use this edition with the matching PLC and HMI mapping. Never use the text edition for this mapping.
+'@
+}
+$notes = @"
+A-Anodize QR monitor - All addresses (2026-12-17)
+The dashboard shows only the scanned QR. View QR opens the full scan and log.
+The header shows the field count and overall scan result. No field is preselected.
+Select a field or PLC address to inspect this scan. TX is sent, RX is received.
+OK acknowledges the command. Only a separate read can verify stored words.
+Selecting an address never contacts the PLC.
+QR logs contain the full scan and PLC operations. Keep production files private.
+Location: %LOCALAPPDATA%\A-AnodizeSystem\QR-Logs
+Library-free reads $qrRange once after M9003 returns to 0. No writes are repeated.
+MATCH verifies the words at the time of the read, not acceptance by PLC logic.
+The Standard driver reports call results only, without a readback.
+For simulation use the standalone QR simulator. Its logs are kept separately.
+Barcode fields: accept exactly 42 or 43 comma-separated fields, followed by Enter/CR.
+$fieldNotes
 All earlier barcode field mappings remain unchanged. Optional field 43 is ignored.
 Original PLC IP remains 192.168.251.1. Standard port 8500; library-free host-link port 8501.
 Start the Offline launcher for disconnected use. Online requires the matching PLC protocol.
 Built from the preserved original executable and recovered patches. Older icon retained.
-'@
+"@
 [IO.File]::WriteAllText((Join-Path $library 'README.txt'), $notes)
 [IO.File]::WriteAllText((Join-Path $portable 'README.txt'), $notes)
 $packaging = Join-Path $stage 'Installers'
@@ -157,6 +189,9 @@ Make-Archive $portable (Join-Path $packaging 'payload.zip')
 $installerRefs = $forms + @('System.IO.Compression.dll','System.IO.Compression.FileSystem.dll')
 Compile (Join-Path $packaging 'A-Anodize-LibraryFree-Setup.exe') @((Join-Path $source 'Portable\LibraryFreeInstaller.cs')) $installerRefs @('/target:winexe', $iconOption, ('/resource:' + (Join-Path $packaging 'LibraryFreePayload.zip') + ',payload.zip'))
 Compile (Join-Path $packaging 'A-Anodize-Setup.exe') @((Join-Path $source 'Installer\Installer.cs')) $installerRefs @('/target:winexe', $iconOption, ('/resource:' + (Join-Path $packaging 'payload.zip') + ',payload.zip'))
+$embedded = @('WindowsApp1.exe','Interop.DATABUILDERAXLibLB.dll','AxInterop.DATABUILDERAXLibLB.dll','OfflineStartup.dll') |
+    ForEach-Object { '/resource:' + (Join-Path $library $_) + ',' + $_ }
+Compile (Join-Path $packaging 'A-Anodize-QR-Simulator.exe') @((Join-Path $root 'Tests\QrSimulator.cs')) $forms (@('/target:winexe', $iconOption) + $embedded)
 $packageRecords = Get-ChildItem -LiteralPath $packaging -File | ForEach-Object { [pscustomobject]@{ Path=$_.FullName; Sha256=(Get-FileHash -LiteralPath $_.FullName).Hash; Bytes=$_.Length } }
 $packageRecords | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $stage 'package-manifest.json') -Encoding UTF8
 Write-Output ('Rebuilt field-28 installers: ' + $packaging)

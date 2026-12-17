@@ -18,6 +18,16 @@ namespace Anodize.Plc
         private NetworkStream stream;
         private bool disposed;
 
+        internal Action<string, string> Trace { get; set; }
+
+        private void Observe(string direction, string line)
+        {
+            var observer = Trace;
+            if (observer == null) return;
+            try { observer(direction, line); }
+            catch (Exception error) { Debug.WriteLine(error.GetType().Name); }
+        }
+
         public NativeTransport(string host, int port, int timeoutMs)
         {
             if (String.IsNullOrWhiteSpace(host) || host != host.Trim())
@@ -81,7 +91,10 @@ namespace Anodize.Plc
                     byte[] request = Encoding.ASCII.GetBytes(command + "\r");
                     stream.WriteTimeout = RemainingTimeout(elapsed);
                     stream.Write(request, 0, request.Length);
-                    return ReadResponse(elapsed);
+                    Observe("TX", command);
+                    string response = ReadResponse(elapsed);
+                    Observe("RX", response);
+                    return response;
                 }
                 catch
                 {

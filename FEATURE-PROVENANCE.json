@@ -1,9 +1,20 @@
 {
-  "branch": "field28-e230",
+  "branch": "keeptime",
   "baseline_branch": "original-code-version",
   "baseline_commit": "c67574a4c284c9eb2496f836120a2ef40ea8d8bc",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
+  "keep_time": {
+    "build_switch": "-KeepTime",
+    "field": 28,
+    "array_index": 27,
+    "address_range": "E230-E231",
+    "data_type": "Float32, low word first",
+    "library_free_readback": "RDS EM230.U 2",
+    "packages": "installers/KeepTime/",
+    "checksums": "installers/KeepTime/SHA256SUMS.txt"
+  },
   "field_28": {
+    "edition": "Text (without -KeepTime)",
     "array_index": 27,
     "address": "E230",
     "buffer_range": "E230-E240",
@@ -25,13 +36,19 @@
   "installers": [
     {
       "path": "installers/A-Anodize-Setup.exe",
-      "sha256": "DDC7DFBA836DA0B3EF88916CFF90758BBA1D89122828A2839C5F65D7A70FDE93",
-      "bytes": 21754880
+      "sha256": "FA0C56BC81FFABE278046443944CC31E430D742B3F7F1DB06CBCF65B3A461299",
+      "bytes": 21765632
     },
     {
       "path": "installers/A-Anodize-LibraryFree-Setup.exe",
-      "sha256": "FDB356EAAF2C580D2F161465209474D789820B939014DCB388ACD66364A0AEAA",
-      "bytes": 100352
+      "sha256": "84153C1E15FBBA2DFBBFB69F059B831F9D1D7C7DD25DFEEDCF9D21B1950F2932",
+      "bytes": 112128
     }
-  ]
+  ],
+  "simulator": {
+    "path": "installers/A-Anodize-QR-Simulator.exe",
+    "sha256": "E2F6BBDE855CEE5548A8F3A841F32058B9C3A38951F0E9EB579B335C99DCDA50",
+    "bytes": 295424
+  },
+  "qr_monitor": "QR text only on the dashboard. Select a field or address in View QR to inspect its transfers. After M9003 release, Library-free reads two words at EM230 for Keep Time or eleven for Text. Standard shows driver results. Simulation is loopback only."
 }

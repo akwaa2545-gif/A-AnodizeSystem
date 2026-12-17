@@ -12,9 +12,11 @@
 Setting.txt
 **/Data/
 **/LOG/
+QR-*.log
 .env
 .env.*
 !.env.example
 .cache/
 Field28*/
 !installers/*.exe
+!installers/KeepTime/*.exe
